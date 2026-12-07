@@ -326,7 +326,7 @@ body { background: #FFF6E9; }
 
 /* home: layered scene with a little parallax */
 .ls-home { overflow: hidden; gap: 14px; }
-.ls-home > *:not(.ls-homescene):not(.ls-gear):not(.ls-parentshade) { position: relative; z-index: 1; }
+.ls-home > *:not(.ls-homescene):not(.ls-gear):not(.ls-parentshade):not(.ls-homerewards) { position: relative; z-index: 1; }
 .ls-homescene { position: absolute; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
 .ls-sky { position: absolute; inset: 0; background: linear-gradient(180deg, #CFEBFF 0%, #E8F5FF 38%, #FFF6E9 70%); }
 .ls-sun { position: absolute; top: 5%; left: 14%; width: 62px; height: 62px; border-radius: 50%; background: #FFD964; box-shadow: 0 0 0 14px rgba(255,217,100,0.3), 0 0 0 30px rgba(255,217,100,0.14); animation: ls-pulse 6s ease-in-out infinite; transform: translate(calc(var(--px, 0) * -6px), calc(var(--py, 0) * -4px)); }
@@ -665,7 +665,7 @@ body { background: #FFF6E9; }
 }
 
 /* rewards that live in the home world */
-.ls-homerewards { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+.ls-home > .ls-homerewards { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
 .ls-homerewards > * { pointer-events: auto; }
 .ls-artframe { position: absolute; width: 76px; height: 76px; padding: 6px; background: #FFFDF6; border: 4px solid #C99B6A; border-radius: 14px; box-shadow: 0 6px 0 rgba(91, 74, 66, 0.18), 0 10px 14px rgba(91, 74, 66, 0.14); display: flex; align-items: center; justify-content: center; animation: lsArtSway 5s ease-in-out infinite; }
 .ls-artframe img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
