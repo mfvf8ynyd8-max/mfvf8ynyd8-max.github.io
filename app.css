@@ -563,3 +563,37 @@ body { background: #FFF6E9; }
 .ls-menubtn { width: 56px !important; height: 56px !important; border-radius: 19px !important; }
 .ls-menubtn svg { width: 36px !important; height: 36px !important; }
 .ls-menubtn:nth-child(6) { animation: ls-bounce 3.4s ease-in-out 2s infinite; }
+
+/* v10: real depth - layers, shadows, volume */
+.ls-floaties { transform: translate(calc(var(--px, 0) * -10px), calc(var(--py, 0) * -6px)); transition: transform 0.35s ease-out; will-change: transform; }
+.ls-pipplay-sky { transform: translate(calc(var(--px, 0) * -7px), calc(var(--py, 0) * -4px)); transition: transform 0.35s ease-out; will-change: transform; }
+.ls-scenehill { transition: transform 0.35s ease-out; }
+.ls-scenehill-a { transform: translate(calc(var(--px, 0) * 7px), calc(var(--py, 0) * 2px)); }
+.ls-scenehill-b { transform: translate(calc(var(--px, 0) * 11px), calc(var(--py, 0) * 4px)); }
+.ls-scenehill-c { transform: translate(calc(var(--px, 0) * 4px), calc(var(--py, 0) * 1px)); }
+
+/* objects cast soft shadows so they sit in the scene */
+.ls-sceneobj > div { filter: drop-shadow(0 8px 5px rgba(91, 74, 66, 0.28)); }
+.ls-piece { filter: drop-shadow(0 6px 4px rgba(91, 74, 66, 0.25)); }
+.ls-piece.is-dragging { filter: drop-shadow(0 14px 10px rgba(91, 74, 66, 0.3)); }
+.ls-hero .ls-pip, .ls-pipwrap .ls-pip, .ls-toppip .ls-pip { filter: drop-shadow(0 8px 8px rgba(91, 74, 66, 0.16)); }
+
+/* volume: inset top light + bottom shade on every tappable */
+.ls-menubtn, .ls-traybtn, .ls-piptab, .ls-choicecard, .ls-iconbtn, .ls-swatch, .ls-nextbtn {
+    box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.42), inset 0 -4px 0 rgba(91, 74, 66, 0.08), 0 6px 0 rgba(91, 74, 66, 0.16), 0 12px 18px rgba(91, 74, 66, 0.12);
+}
+.ls-bigtile {
+    box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.35), inset 0 -6px 0 rgba(91, 74, 66, 0.10), 0 8px 0 rgba(91, 74, 66, 0.14), 0 16px 24px rgba(91, 74, 66, 0.14);
+}
+.ls-traybtn.is-on { box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.42), 0 4px 0 rgba(91, 74, 66, 0.16), 0 0 0 3px #FFC94D inset; }
+.ls-choicecard.is-right { box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.42), 0 5px 0 #B8E6CF; }
+.ls-swatch.is-picked { box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.42), 0 4px 8px rgba(91, 74, 66, 0.25); }
+
+/* memory cards: bigger board, clearer edges, rounded volume */
+.ls-memgrid { max-width: 368px; gap: 12px; }
+.ls-memback { background: linear-gradient(160deg, #FFFEF9, #F7ECD4); border-color: #E6CE9E; box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.65), 0 5px 0 rgba(91, 74, 66, 0.16), 0 10px 14px rgba(91, 74, 66, 0.10); }
+.ls-memfront { box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.55), inset 0 -5px 0 rgba(91, 74, 66, 0.07), 0 5px 0 rgba(91, 74, 66, 0.16), 0 10px 14px rgba(91, 74, 66, 0.10); }
+.ls-memcard.is-matched .ls-memfront { box-shadow: 0 0 0 4px rgba(255, 201, 77, 0.65), 0 5px 0 rgba(91, 74, 66, 0.1); }
+
+/* bigger back / icon buttons for toddler fingers */
+.ls-iconbtn { width: 54px !important; height: 54px !important; }
