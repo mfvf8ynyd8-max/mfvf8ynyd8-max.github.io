@@ -499,3 +499,18 @@ body { background: #FFF6E9; }
 @keyframes ls-proptickle { 0%,100% { transform: rotate(4deg); } 50% { transform: rotate(-4deg); } }
 .is-munch .ls-pip-prop { animation: ls-propmunch 0.35s ease-in-out 2; }
 @keyframes ls-propmunch { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(3px) scale(1.04, 0.96); } }
+
+/* v6: categorized tray + ball game */
+.ls-piptabs { display: flex; gap: 10px; justify-content: center; padding: 2px 12px 6px; position: relative; z-index: 2; }
+.ls-piptab { width: 64px; height: 44px; border: none; border-radius: 16px; background: rgba(255,246,234,0.65); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 3px 0 rgba(91,74,66,0.10); transition: transform 0.12s ease, background 0.15s ease; }
+.ls-piptab:active { transform: scale(0.93); }
+.ls-piptab.is-sel { background: #FFF6EA; box-shadow: 0 3px 0 rgba(91,74,66,0.16), 0 0 0 3px #FFC94D inset; }
+.ls-pipball { position: absolute; bottom: 90px; left: 78%; z-index: 3; pointer-events: none; animation: ls-ballplay 2.35s ease-in-out forwards; }
+@keyframes ls-ballplay {
+    0% { transform: translate(0, -120px) rotate(0deg); }
+    22% { transform: translate(-90px, 0) rotate(-80deg); }
+    45% { transform: translate(-160px, -90px) rotate(-170deg); }
+    62% { transform: translate(-190px, 10px) rotate(-230deg); }
+    78% { transform: translate(-40px, -130px) rotate(40deg); }
+    100% { transform: translate(160px, -60px) rotate(220deg); opacity: 0; }
+}
