@@ -484,3 +484,7 @@ body { background: #FFF6E9; }
 .ls-traybtn:active { transform: scale(0.92); }
 .ls-traybtn.is-on { background: #FFE9A8; box-shadow: 0 4px 0 rgba(91,74,66,0.16), 0 0 0 3px #FFC94D inset; }
 .ls-dragghost { position: fixed; z-index: 80; pointer-events: none; transform: translate(-50%, -58%); filter: drop-shadow(0 6px 6px rgba(91,74,66,0.25)); }
+
+/* v5b: props live inside Pip so they follow every animation */
+.ls-pip-prop { transform-box: fill-box; transform-origin: center; animation: ls-propin 0.45s ease; }
+@keyframes ls-propin { 0% { transform: translateY(-30px) scale(1.35); opacity: 0; } 100% { opacity: 1; } }
