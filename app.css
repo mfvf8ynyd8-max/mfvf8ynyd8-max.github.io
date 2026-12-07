@@ -532,3 +532,12 @@ body { background: #FFF6E9; }
 .ls-bookdock.is-waiting { animation: ls-dockpop 0.5s ease, ls-dockwiggle 0.5s ease 0.95s; }
 @keyframes ls-dockpop { 0% { transform: scale(0); } 70% { transform: scale(1.15); } 100% { transform: scale(1); } }
 @keyframes ls-dockwiggle { 0%,100% { transform: rotate(0); } 30% { transform: rotate(-8deg); } 60% { transform: rotate(6deg); } }
+
+/* v7: ambient motion everywhere */
+.ls-floaties { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.ls-scenecloud { animation: ls-cloudlazy 12s ease-in-out infinite alternate; }
+@keyframes ls-cloudlazy { from { margin-left: 0; } to { margin-left: 34px; } }
+.ls-scene-sun { animation: ls-pulse 7s ease-in-out infinite; }
+.ls-scene-flower { transform-origin: 50% 100%; animation: ls-flowersway 4.4s ease-in-out infinite; }
+@keyframes ls-flowersway { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+.ls-countscene .ls-scenecloud { animation-duration: 14s; }
