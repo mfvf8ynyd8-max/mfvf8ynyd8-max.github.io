@@ -597,3 +597,69 @@ body { background: #FFF6E9; }
 
 /* bigger back / icon buttons for toddler fingers */
 .ls-iconbtn { width: 54px !important; height: 54px !important; }
+
+/* parent zone: music toggle */
+.ls-musictoggle { display: flex; align-items: center; gap: 10px; margin: 14px 0; padding: 12px 18px; border: 2px solid #EBD9BE; border-radius: 16px; background: #FFF9EF; font: inherit; font-size: 15px; color: #5B4A42; cursor: pointer; }
+.ls-musictoggle:active { transform: scale(0.97); }
+.ls-musicdot { width: 14px; height: 14px; border-radius: 50%; background: #5FCB9A; box-shadow: 0 0 0 3px rgba(95, 203, 154, 0.25); }
+.ls-musicdot.is-off { background: #D8C7B0; box-shadow: none; }
+
+/* ghost demo overlay */
+.ls-demo { position: absolute; inset: 0; z-index: 90; background: rgba(255, 251, 242, 0.42); animation: lsDemoin 0.45s ease-out; border-radius: inherit; }
+@keyframes lsDemoin { from { opacity: 0; } }
+.ls-demodot { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: rgba(255, 255, 255, 0.95); border: 3px solid #FFC94D; box-shadow: 0 6px 12px rgba(91, 74, 66, 0.3); animation-duration: 5.4s; animation-timing-function: ease-in-out; animation-iteration-count: 1; animation-fill-mode: forwards; }
+.ls-demoring { position: absolute; inset: -11px; border-radius: 50%; border: 3px solid rgba(255, 201, 77, 0.9); animation: lsDemoring 1.3s ease-out infinite; }
+@keyframes lsDemoring { 0% { transform: scale(0.6); opacity: 0; } 35% { opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+.ls-demopip { position: absolute; left: 12px; bottom: 84px; animation: lsDemoPip 1.3s ease-in-out infinite; filter: drop-shadow(0 8px 8px rgba(91, 74, 66, 0.2)); }
+@keyframes lsDemoPip { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-12px) rotate(3deg); } }
+.ls-topbar .ls-demobtn { margin-left: auto; }
+
+/* coloring: from palette up to the picture, two brush strokes, a tap */
+.ls-demodot.is-color { left: 50%; top: 88%; animation-name: lsDemoColor; }
+@keyframes lsDemoColor {
+    0% { left: 50%; top: 88%; }
+    22% { left: 50%; top: 42%; }
+    42% { left: 30%; top: 40%; }
+    62% { left: 68%; top: 48%; }
+    80% { left: 50%; top: 42%; transform: scale(1); }
+    87% { transform: scale(0.7); }
+    100% { left: 50%; top: 42%; transform: scale(1); }
+}
+/* tracing: draw a small circle in the middle */
+.ls-demodot.is-trace { left: 50%; top: 30%; animation-name: lsDemoTrace; }
+@keyframes lsDemoTrace {
+    0% { left: 50%; top: 30%; }
+    25% { left: 64%; top: 45%; }
+    50% { left: 50%; top: 60%; }
+    75% { left: 36%; top: 45%; }
+    100% { left: 50%; top: 30%; }
+}
+/* counting: hover the answer card, tap it */
+.ls-demodot.is-count { left: 50%; top: 45%; animation-name: lsDemoCount; }
+@keyframes lsDemoCount {
+    0% { left: 50%; top: 45%; }
+    35% { left: 50%; top: 82%; }
+    60% { left: 50%; top: 82%; transform: scale(1); }
+    70% { transform: scale(0.7); }
+    100% { left: 50%; top: 82%; transform: scale(1); }
+}
+/* sorting: pick a piece, carry it to a basket */
+.ls-demodot.is-sort { left: 50%; top: 48%; animation-name: lsDemoSort; }
+@keyframes lsDemoSort {
+    0% { left: 50%; top: 48%; }
+    15% { transform: scale(0.75); }
+    45% { left: 28%; top: 60%; }
+    75% { left: 28%; top: 84%; }
+    85% { transform: scale(0.75); }
+    100% { left: 28%; top: 84%; transform: scale(1); }
+}
+/* memory: flip two cards */
+.ls-demodot.is-memory { left: 32%; top: 38%; animation-name: lsDemoMemory; }
+@keyframes lsDemoMemory {
+    0% { left: 32%; top: 38%; }
+    15% { transform: scale(0.7); }
+    30% { transform: scale(1); }
+    50% { left: 68%; top: 38%; }
+    65% { transform: scale(0.7); }
+    100% { left: 68%; top: 38%; transform: scale(1); }
+}
