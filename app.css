@@ -518,3 +518,17 @@ body { background: #FFF6E9; }
 /* v6b: tap-to-give flight */
 .ls-dragghost.is-fly { transition: left 0.45s ease-in, top 0.45s ease-in, transform 0.45s ease-in, opacity 0.2s ease 0.3s; }
 .ls-dragghost.is-fly.is-gone { transform: translate(-50%, -58%) scale(0.3); opacity: 0.15; }
+
+/* v6c: save drawing - big button, fly-to-book feedback */
+.ls-savebtn { width: 58px; height: 58px; border: none; border-radius: 20px; background: #5FCB9A; box-shadow: 0 5px 0 rgba(60,140,100,0.45); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.12s ease; }
+.ls-savebtn:active { transform: translateY(3px) scale(0.96); box-shadow: 0 2px 0 rgba(60,140,100,0.45); }
+.ls-flythumb { position: fixed; left: 50%; top: 38%; width: 120px; height: 120px; border-radius: 18px; box-shadow: 0 10px 24px rgba(91,74,66,0.3); z-index: 90; pointer-events: none; animation: ls-flytobook 0.95s ease-in forwards; }
+@keyframes ls-flytobook {
+    0% { transform: translate(-50%, -50%) scale(0.7); opacity: 0; }
+    18% { opacity: 1; transform: translate(-50%, -50%) scale(1.02); }
+    100% { left: calc(100% - 44px); top: calc(100% - 118px); transform: translate(-50%, -50%) scale(0.18); opacity: 0.9; }
+}
+.ls-bookdock { position: fixed; right: 14px; bottom: 96px; z-index: 89; pointer-events: none; animation: ls-dockpop 0.5s ease; }
+.ls-bookdock.is-waiting { animation: ls-dockpop 0.5s ease, ls-dockwiggle 0.5s ease 0.95s; }
+@keyframes ls-dockpop { 0% { transform: scale(0); } 70% { transform: scale(1.15); } 100% { transform: scale(1); } }
+@keyframes ls-dockwiggle { 0%,100% { transform: rotate(0); } 30% { transform: rotate(-8deg); } 60% { transform: rotate(6deg); } }
