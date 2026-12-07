@@ -488,3 +488,14 @@ body { background: #FFF6E9; }
 /* v5b: props live inside Pip so they follow every animation */
 .ls-pip-prop { transform-box: fill-box; transform-origin: center; animation: ls-propin 0.45s ease; }
 @keyframes ls-propin { 0% { transform: translateY(-30px) scale(1.35); opacity: 0; } 100% { opacity: 1; } }
+
+/* v5c: accessory follow-through - props trail Pip's motion with a soft lag */
+.ls-pip-prop { transform-box: fill-box; transform-origin: center;
+    animation: ls-propsway 4s ease-in-out infinite, ls-propin 0.45s ease; }
+@keyframes ls-propsway { 0%,100% { transform: rotate(1.6deg) translateY(0.5px); } 50% { transform: rotate(-1.6deg) translateY(-0.5px); } }
+.is-dancing .ls-pip-prop { animation: ls-propdance 0.6s ease-in-out infinite; }
+@keyframes ls-propdance { 0%,100% { transform: translateY(3px) rotate(4deg); } 35% { transform: translateY(-2px) rotate(-1deg); } 65% { transform: translateY(-6px) rotate(-5deg); } }
+.is-tickled .ls-pip-prop { animation: ls-proptickle 0.16s ease-in-out infinite; }
+@keyframes ls-proptickle { 0%,100% { transform: rotate(4deg); } 50% { transform: rotate(-4deg); } }
+.is-munch .ls-pip-prop { animation: ls-propmunch 0.35s ease-in-out 2; }
+@keyframes ls-propmunch { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(3px) scale(1.04, 0.96); } }
