@@ -395,5 +395,43 @@ body { background: #FFF6E9; }
 .ls-stampbtn { flex: none; width: 46px; height: 46px; border: none; border-radius: 16px; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
 .ls-iconbtn:active { transform: translateY(2px) scale(0.94); }
 
+/* ===== v4: intro + interactive home world ===== */
+.ls-intro { position: fixed; inset: 0; z-index: 60; background: linear-gradient(180deg, #FFF6E9, #FFEEDC); display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: manipulation; }
+.ls-intro-rays { position: absolute; width: 900px; height: 900px; left: 50%; top: 50%; margin: -450px 0 0 -450px; background: repeating-conic-gradient(rgba(255,201,77,0.24) 0 10deg, transparent 10deg 26deg); border-radius: 50%; animation: ls-spin 16s linear infinite; -webkit-mask-image: radial-gradient(circle, #000 24%, transparent 66%); mask-image: radial-gradient(circle, #000 24%, transparent 66%); }
+.ls-intro-pip { position: relative; animation: ls-introdrop 0.95s cubic-bezier(0.34, 1.4, 0.64, 1) both; }
+@keyframes ls-introdrop { 0% { transform: translateY(-70vh) scale(0.5); opacity: 0; } 55% { opacity: 1; } 100% { transform: translateY(0) scale(1); opacity: 1; } }
+.ls-intro-shape { position: fixed; z-index: 1; animation: ls-flyin 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.ls-intro-shape-0 { left: 10%; top: 26%; }
+.ls-intro-shape-1 { left: 28%; top: 15%; }
+.ls-intro-shape-2 { left: 50%; top: 10%; margin-left: -23px; }
+.ls-intro-shape-3 { left: 68%; top: 15%; }
+.ls-intro-shape-4 { left: 86%; top: 26%; }
+@keyframes ls-flyin { 0% { transform: translateY(46vh) rotate(220deg) scale(0.3); opacity: 0; } 100% { transform: none; opacity: 1; } }
+
+/* home world comes alive */
+.ls-homescene { pointer-events: auto; }
+.ls-sun { background: transparent; box-shadow: none; width: 86px; height: 86px; cursor: pointer; }
+.ls-sun svg { display: block; overflow: visible; }
+.ls-sunrays { transform-box: fill-box; transform-origin: center; }
+.ls-sun.is-smile svg { animation: ls-sunsmile 1.15s ease; }
+.ls-sun.is-smile .ls-sunrays { animation: ls-spin 1.5s linear; }
+@keyframes ls-sunsmile { 0%, 100% { transform: scale(1); } 35% { transform: scale(1.18) rotate(-7deg); } 70% { transform: scale(1.05) rotate(4deg); } }
+.ls-cloud { background: transparent; box-shadow: none; cursor: pointer; padding: 14px 20px 10px 0; margin: -14px -20px -10px 0; }
+.ls-cloudin { width: 100%; height: 100%; border-radius: 14px; background: #fff; box-shadow: 18px -9px 0 3px #fff, 38px 0 0 -2px #fff; }
+.ls-cloud.is-puff .ls-cloudin { animation: ls-puff 0.7s ease; }
+@keyframes ls-puff { 0% { transform: scale(1); opacity: 0.92; } 40% { transform: scale(1.35); opacity: 0.55; } 100% { transform: scale(1); opacity: 0.92; } }
+.ls-hill.is-boing { animation: ls-boing 0.6s ease; }
+@keyframes ls-boing { 0%, 100% { transform: translate(calc(var(--px, 0) * 16px), calc(var(--py, 0) * 6px)) scaleY(1); } 35% { transform: translate(calc(var(--px, 0) * 16px), calc(var(--py, 0) * 6px) + 10px) scaleY(0.9); } 70% { transform: translate(calc(var(--px, 0) * 16px), calc(var(--py, 0) * 6px) - 4px) scaleY(1.05); } }
+.ls-bush { cursor: pointer; }
+.ls-bird { position: absolute; left: 10%; bottom: 23%; z-index: 2; animation: ls-birdpop 1.7s ease forwards; pointer-events: none; }
+@keyframes ls-birdpop { 0% { transform: translateY(26px) scale(0.4); opacity: 0; } 18% { transform: translateY(-8px) scale(1); opacity: 1; } 70% { transform: translateY(-12px); opacity: 1; } 100% { transform: translateY(26px) scale(0.5); opacity: 0; } }
+.ls-bloom { cursor: pointer; }
+.ls-bloom.is-spin { animation: ls-spinbloom 0.8s ease; }
+@keyframes ls-spinbloom { 0% { transform: scale(1) rotate(0); } 50% { transform: scale(1.7) rotate(180deg); } 100% { transform: scale(1) rotate(360deg); } }
+.ls-butterfly-toy { position: absolute; z-index: 2; width: 16px; height: 12px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: #FFB3C1; box-shadow: 8px 0 0 #C9B8F2; transition: left 1.6s cubic-bezier(0.4, 0, 0.3, 1), top 1.6s cubic-bezier(0.4, 0, 0.3, 1); animation: ls-flap 0.45s ease-in-out infinite alternate; pointer-events: none; }
+@keyframes ls-flap { from { transform: scaleY(1) rotate(-9deg); } to { transform: scaleY(0.65) rotate(9deg); } }
+.ls-touchspark { position: absolute; z-index: 3; margin: -15px 0 0 -15px; animation: ls-touch 0.75s ease-out forwards; pointer-events: none; }
+@keyframes ls-touch { 0% { transform: scale(0.3) rotate(0deg); opacity: 1; } 100% { transform: scale(1.5) rotate(95deg) translateY(-16px); opacity: 0; } }
+
 html, body, #root { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; touch-action: manipulation; }
 .ls-root { height: 100dvh !important; }
