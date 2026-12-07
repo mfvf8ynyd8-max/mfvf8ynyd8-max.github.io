@@ -671,7 +671,7 @@ body { background: #FFF6E9; }
 .ls-artframe img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
 .ls-artframe-0 { left: 3%; top: 45%; transform: rotate(-4deg); }
 .ls-artframe-1 { right: 3%; top: 47%; transform: rotate(3.5deg); animation-delay: -2s; }
-.ls-artframe-2 { left: 4%; top: 60%; transform: rotate(3deg); animation-delay: -3.4s; }
+.ls-artframe-2 { left: 3%; top: 70%; transform: rotate(3deg); animation-delay: -3.4s; }
 @keyframes lsArtSway { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
 .ls-homebloom { position: absolute; animation: lsBloomBob 3.2s ease-in-out infinite; filter: drop-shadow(0 3px 3px rgba(91, 74, 66, 0.25)); }
 .ls-homebloom-0 { left: 8%; top: 81%; }
