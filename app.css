@@ -686,3 +686,82 @@ body { background: #FFF6E9; }
 .ls-celebration.is-balloons .ls-confetti { top: auto; bottom: -44px; animation: ls-rise 2.4s ease-out forwards; }
 .ls-celebration.is-balloons .ls-confetti > div { border-radius: 50% 50% 46% 54% / 56% 56% 44% 44%; }
 @keyframes ls-rise { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(-108vh) rotate(18deg); opacity: 0.9; } }
+
+/* Animal Trail, a wordless path through eight little habitats. */
+.ls-menu { width: min(100%, 270px); display: flex; justify-content: center; flex-wrap: wrap; gap: 12px 10px; }
+.ls-menu .ls-animaldoor { background: radial-gradient(circle at 32% 24%, #fff0ab, #f6bf68 76%, #eda665); border: 2px solid #fff4c7; color: #83543f; animation: ls-bounce 3.9s ease-in-out -.7s infinite; }
+.ls-menu .ls-animaldoor > .ls-animalart { width: 45px !important; height: 45px !important; filter: drop-shadow(0 2px 1px #a674514d); }
+.ls-animaldoor .ls-animaldoor-paw { position: absolute; right: -4px; top: -5px; border-radius: 50%; width: 22px; height: 22px; background: #fff4d5; display: grid; place-items: center; box-shadow: 0 2px 4px #8d684550; }
+.ls-menu .ls-animaldoor-paw svg { width: 15px !important; height: 15px !important; }
+.ls-animaltrail { padding: 0; overflow: hidden; isolation: isolate; background: #b8d6ac; }
+.ls-animalfield, .ls-animalscene { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ls-animalfield { animation: ls-hab-fade .38s ease-out both; pointer-events: none; }
+.ls-animalbar { position: absolute; top: max(14px, env(safe-area-inset-top)); left: 14px; right: 14px; display: flex; align-items: center; justify-content: space-between; z-index: 2; }
+.ls-animalbar .ls-iconbtn { background: #fffaf0; }
+.ls-animalmedal { width: 47px; height: 47px; display: grid; place-items: center; background: #fff5d9d9; border: 1px solid #fff4e4; color: #88664d; border-radius: 18px; box-shadow: 0 4px 8px #3c363629; }
+.ls-animalcenter { position: absolute; width: min(76%, 360px, 55vh); aspect-ratio: 1; top: 57%; left: 50%; translate: -50% -50%; display: grid; place-items: center; animation: ls-animal-arrive .32s cubic-bezier(.18,.77,.28,1) both; }
+.ls-animalcenter.is-water { top: 51%; }
+.ls-animalcenter.is-pecker { left: 57%; }
+.ls-animalhit { width: 100%; height: 100%; border: 0; padding: 0; margin: 0; background: transparent; color: #fff8df; border-radius: 26%; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; position: relative; }
+.ls-animalhit:focus-visible, .ls-animalarrow:focus-visible { outline: 3px solid #4d5344; outline-offset: 4px; }
+.ls-animalbody { display: block; width: 100%; height: 100%; transform-origin: 50% 77%; animation: ls-animal-idle 3.6s ease-in-out infinite; }
+.ls-animalbody > .ls-animalart { width: 100%; height: 100%; display: block; filter: drop-shadow(0 8px 11px #593c4035); }
+.ls-animalshadow { position: absolute; width: 73%; height: 12%; top: 94%; left: 10%; background: #544344; filter: blur(10px); opacity: .23; border-radius: 50%; pointer-events: none; transform: translateY(-50%); }
+.ls-animalbody.ls-motion-swim { animation-name: ls-animal-swim; }
+.ls-animalbody.ls-motion-flutter { animation-duration: 2.85s; }
+.ls-animalbody.is-call { animation: ls-animal-call var(--call-time) cubic-bezier(.3,.02,.32,.94) both; }
+.ls-animalbody.ls-motion-bound.is-call { animation-name: ls-animal-bound; }
+.ls-animalbody.ls-motion-reach.is-call { animation-name: ls-animal-reach; }
+.ls-animalbody.ls-motion-flutter.is-call { animation-name: ls-animal-flutter; }
+.ls-animalbody.ls-motion-swim.is-call { animation-name: ls-animal-dive; }
+.ls-animalbody.ls-motion-peck.is-call { animation-name: ls-animal-peck; }
+.ls-animalbody.is-name { animation: ls-animal-name .55s both; }
+.ls-animalresponse { pointer-events: none; position: absolute; top: -12%; right: -3%; width: 34%; max-width: 105px; aspect-ratio: 1.2; filter: drop-shadow(0 2px 4px #57444865); transform-origin: 15% 80%; }
+.ls-animalresponse.is-call { animation: ls-animal-waves var(--call-time) ease-out both; }
+.ls-animalresponse.is-name { animation: ls-animal-waves .65s ease-out both; }
+.ls-animalcue { position: absolute; right: 3%; top: 83%; line-height: 0; pointer-events: none; filter: drop-shadow(0 3px 2px #6c494b48); animation: ls-animal-tapcue 2.35s 1.2s ease-in-out 3 both; }
+.ls-animalnav { display: flex; align-items: center; justify-content: space-between; gap: 9px; position: absolute; z-index: 2; bottom: max(20px, env(safe-area-inset-bottom)); width: min(92%, 410px); left: 50%; translate: -50% 0; }
+.ls-animalarrow { border: 0; width: 56px; height: 56px; border-radius: 19px; color: #685048; background: #fffaf0; box-shadow: inset 0 -5px 0 #ddc8a370, 0 5px 12px #37414542; cursor: pointer; display: grid; place-items: center; flex: none; touch-action: manipulation; transition: transform .15s; }
+.ls-animalarrow.is-next { background: #ffe299; }
+.ls-animalarrow:active { transform: translateY(3px) scale(.95); }
+.ls-animaltrack { min-width: 0; display: flex; align-items: center; gap: clamp(3px, 1.9vw, 10px); padding: 7px 9px; border-radius: 99px; background: #fff9e2df; box-shadow: 0 4px 10px #3c363627; }
+.ls-animaltrack span { display: grid; place-items: center; width: min(25px, 7vw); opacity: .68; }
+.ls-animaltrack span.is-current { width: 37px; height: 37px; border-radius: 50%; background: #ffdf9a; opacity: 1; box-shadow: inset 0 -2px 0 #dca16558; }
+.ls-hab-cloud { animation: ls-hab-drift 13s ease-in-out infinite alternate; }
+.ls-hab-bubbles { animation: ls-hab-float 5.5s ease-in-out infinite alternate; }
+.ls-hab-twinkle { animation: ls-hab-star 3.4s ease-in-out infinite alternate; }
+@keyframes ls-hab-fade { from { opacity: .3; } to { opacity: 1; } }
+@keyframes ls-hab-drift { from { transform: translateX(-5px); } to { transform: translateX(13px); } }
+@keyframes ls-hab-float { from { transform: translateY(13px); } to { transform: translateY(-18px); } }
+@keyframes ls-hab-star { from { opacity: .28; } to { opacity: .82; } }
+@keyframes ls-animal-arrive { from { opacity: 0; transform: translateX(16px) scale(.92); } to { opacity: 1; transform: none; } }
+@keyframes ls-animal-idle { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-7px) rotate(2deg) scale(1.025, .996); } }
+@keyframes ls-animal-swim { 0%,100% { transform: translate(-6px, 2px) rotate(-6deg); } 50% { transform: translateX(9px) translateY(-13px) rotate(4deg); } }
+@keyframes ls-animal-call { 0%,100% { transform: none; } 15% { transform: rotate(-7deg) scale(1.1, .96); } 37% { transform: translateY(-6px) rotate(5deg) scale(1.05,1.12); } 60% { transform: rotate(-3deg) scale(1.03,1.07); } }
+@keyframes ls-animal-bound { 0%,100% { transform: none; } 14% { transform: scale(1.12,.93); } 34% { transform: translateY(-22px) rotate(-8deg) scale(1.04,1.13); } 56% { transform: translateY(-11px) rotate(3deg) scale(1.08,1.03); } 73% { transform: translateY(-3px) rotate(-3deg) scale(1.05,1); } }
+@keyframes ls-animal-reach { 0%,100% { transform: none; } 27% { transform: translateY(-12px) rotate(-8deg) scale(1.02,1.18); } 54% { transform: translateY(-13px) rotate(3deg) scale(1.03,1.13); } 76% { transform: rotate(-2deg) scale(1.06,.98); } }
+@keyframes ls-animal-flutter { 0%,100% { transform: none; } 22% { transform: translate(-5px,-9px) rotate(-11deg); } 42% { transform: translate(4px,-21px) rotate(7deg) scale(1.08); } 64% { transform: translate(8px,-11px) rotate(-5deg) scale(1.03); } }
+@keyframes ls-animal-dive { 0%,100% { transform: none; } 25% { transform: translate(10px,-16px) rotate(-9deg) scale(1.1); } 58% { transform: translate(20px,6px) rotate(8deg) scale(1.06); } }
+@keyframes ls-animal-peck { 0%,100% { transform: none; } 16%,38%,59%,79% { transform: translateX(9px) rotate(8deg); } 27%,49%,69%,90% { transform: translateX(-5px) rotate(-3deg); } }
+@keyframes ls-animal-name { 0%,100% { transform: none; } 43% { transform: rotate(2deg) scale(1.04,1.02); } }
+@keyframes ls-animal-waves { 0% { opacity: 0; transform: scale(.45); } 20% { opacity: 1; transform: scale(.95); } 70% { opacity: .95; transform: scale(1.04); } 100% { opacity: 0; transform: scale(1.16); } }
+@keyframes ls-animal-tapcue { 0%,100% { opacity: 0; transform: translate(5px,8px); } 25%,73% { opacity: .94; } 52% { transform: translate(-6px,-9px) scale(.92); } }
+.ls-drawstamptray { display: flex; flex: none; min-height: 51px; border-radius: 17px; gap: 5px; align-items: center; margin-top: 3px; padding-inline: 6px; background: #f6e8d1; }
+.ls-drawstampmark { display: grid; place-items: center; color: #a57150; width: 30px; flex: none; }
+.ls-drawstamptray .ls-stampbtn { border-radius: 11px; flex-shrink: 0; }
+.ls-drawstamptray .ls-stampbtn.is-on { background: #ffebba; box-shadow: inset 0 0 0 2px #e8aa58; }
+.ls-more-stamps { padding: 0; width: 44px; height: 44px; border: none; border-radius: 13px; background: #fff8e5; color: #8b654c; display: grid; place-items: center; cursor: pointer; flex: none; }
+@media (max-height: 600px) {
+    .ls-animalnav { bottom: 13px; }
+    .ls-animalcenter { width: min(67%, 45vh); top: 55%; }
+    .ls-animalbar { top: 8px; }
+    .ls-animaltrail .ls-animalbar .ls-iconbtn { width: 48px !important; height: 48px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ls-animalbody, .ls-animalcenter, .ls-animalfield, .ls-hab-cloud, .ls-hab-bubbles, .ls-hab-twinkle, .ls-animalcue { animation: none !important; }
+    .ls-animalresponse { animation-duration: .2s !important; animation-fill-mode: none !important; }
+}
+.ls-lionjaw { transform-origin: center top; transform-box: fill-box; transform: scaleY(.44); }
+.ls-species-lion.is-call .ls-lionjaw { animation: ls-lion-roar var(--call-time) ease-in-out both; }
+@keyframes ls-lion-roar { 0%,100% { transform: scaleY(.44); } 18% { transform: scale(1.06, 1.04); } 34% { transform: scale(1.09,1.2); } 51% { transform: scaleY(.94); } 68% { transform: scale(1.035,1.11); } 86% { transform: scaleY(.68); } }
+@media (prefers-reduced-motion: reduce) { .ls-species-lion.is-call .ls-lionjaw { animation: none; transform: scaleY(1); } }
