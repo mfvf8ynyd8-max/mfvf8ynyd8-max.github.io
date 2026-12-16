@@ -8,7 +8,7 @@ Each call is an excerpt of a recorded animal. Audio was converted to mono, trimm
 | Elephant | [Elephant Trumpets Growls.flac](https://freesound.org/people/D.jones/sounds/527845/) | D.jones | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 0.00 to 1.26 s |
 | Zebra | [Freesound - Zebras - Grant's Zebra Braying by TheKingOfGeeks360](https://freesound.org/people/TheKingOfGeeks360/sounds/850661/) | TheKingOfGeeks360 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 1.84 to 3.21 s |
 | Rhinoceros | [Freesound - Indian rhinoceros (Rhinoceros unicornis) by Breviceps](https://freesound.org/people/Breviceps/sounds/535810/) | Breviceps | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 0.00 to 1.92 s |
-| Cow | [Cow - Moo 5 - 96kHz.wav](https://freesound.org/people/JarredGibb/sounds/233134/) | JarredGibb | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 1.04 to 2.32 s |
+| Cow | [Cow Moos #1](https://bigsoundbank.com/cow-moos-s0546.html) | Joseph Sardin | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 1.35 to 2.80 s |
 | Pig | [Pig - Grunt 1 - 96kHz.wav](https://freesound.org/people/JarredGibb/sounds/233169/) | JarredGibb | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 0.00 to 0.83 s |
 | Sheep | [Sheep baaing 5 - Norwegian sheep expressing itself concisely](https://freesound.org/people/michaelperfect/sounds/710300/) | michaelperfect | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 0.00 to 1.53 s |
 | Goat | [Single Goat Bleating 2x](https://freesound.org/people/Kinoton/sounds/581240/) | Kinoton | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 0.30 to 1.27 s |
