@@ -765,3 +765,68 @@ body { background: #FFF6E9; }
 .ls-species-lion.is-call .ls-lionjaw { animation: ls-lion-roar var(--call-time) ease-in-out both; }
 @keyframes ls-lion-roar { 0%,100% { transform: scaleY(.44); } 18% { transform: scale(1.06, 1.04); } 34% { transform: scale(1.09,1.2); } 51% { transform: scaleY(.94); } 68% { transform: scale(1.035,1.11); } 86% { transform: scaleY(.68); } }
 @media (prefers-reduced-motion: reduce) { .ls-species-lion.is-call .ls-lionjaw { animation: none; transform: scaleY(1); } }
+/* v14 habitats: foreground silhouettes, fog ridgelines, and a slow drift independent of the animal. */
+.ls-hab-distance { opacity:.86; }
+.ls-hab-distantbirds { animation: ls-hab-birds 21s ease-in-out infinite alternate; }
+.ls-hab-ripples { animation: ls-hab-ripples 6s ease-in-out infinite alternate; }
+.ls-hab-foreground { animation: ls-hab-flower 4.5s ease-in-out infinite alternate; }
+.ls-hab-foreplants { animation: ls-hab-plants 9s ease-in-out infinite alternate; transform-origin:50% 100%; }
+.ls-hab-fireflies { animation: ls-hab-fireflies 7s ease-in-out infinite alternate; }
+@keyframes ls-hab-birds { from { transform:translate(-20px,2px); } to { transform:translate(36px,-12px); } }
+@keyframes ls-hab-ripples { from { transform:translate(-11px,0); opacity:.45;} to { transform:translate(9px,1px); opacity:.25;} }
+@keyframes ls-hab-flower { from { transform:rotate(-4deg); } to { transform:rotate(5deg); } }
+@keyframes ls-hab-plants { from { transform:skewX(-2deg); } to { transform:skewX(2deg); } }
+@keyframes ls-hab-fireflies { from { transform:translate(-5px,6px); opacity:.28;} to { transform:translate(9px,-10px); opacity:.8;} }
+@media (prefers-reduced-motion:reduce) { .ls-hab-distantbirds,.ls-hab-ripples,.ls-hab-foreground,.ls-hab-foreplants,.ls-hab-fireflies { animation:none; } }
+/* v14: travel from anticipation to vowel, with independently driven facial features. */
+.ls-animalhit { --jaw: 0; }
+.ls-rig-jaw { opacity:0; transform:scaleY(.05); transform-origin:0 0; transition:opacity 85ms linear; }
+.ls-rig-ripples { opacity:0; }
+.ls-animalbody.is-call .ls-rig-jaw { opacity:clamp(0,calc(var(--jaw) * 4.5),1); transform:translateY(calc(var(--jaw) * 1.2px)) scaleY(calc(.14 + var(--jaw) * 1)); }
+.ls-animalbody.is-call .ls-rig-ripples { opacity:calc(var(--jaw) * .9); transform:translate(-1px,calc(var(--jaw) * -3px)); }
+.ls-art-rig .ls-rig-head,.ls-art-rig .ls-rig-ears,.ls-art-rig .ls-rig-tail { transform-box:fill-box; }
+.ls-art-rig .ls-rig-head { transform-origin: 60% 75%; }
+.ls-art-rig .ls-rig-ears { transform-origin: 48% 87%; }
+.ls-art-rig .ls-rig-tail { transform-origin: 14% 60%; animation:ls-tail-idle 3.1s ease-in-out infinite alternate; }
+.ls-species-coyote .ls-rig-tail,.ls-species-sparrow .ls-rig-tail,.ls-species-loon .ls-rig-tail { transform-origin:82% 59%; }
+.ls-art-rig .ls-lionjaw { display:none; }
+.ls-animalbody.is-call .ls-rig-head { animation:ls-rig-head-up var(--call-time) ease-out both; }
+.ls-animalbody.is-call .ls-rig-ears { animation:ls-rig-ear-flick var(--call-time) ease-out both; }
+.ls-animalbody.is-call .ls-rig-tail { animation:ls-rig-tail-flick var(--call-time) ease-out both; }
+.ls-animalbody.is-call { animation-name:ls-call-sway; transform-origin:52% 83%; }
+.ls-animalbody.ls-motion-bound.is-call { animation-name:ls-call-bound; }
+.ls-animalbody.ls-motion-reach.is-call,.ls-species-horse.is-call { animation-name:ls-call-reach; }
+.ls-animalbody.ls-motion-flutter.is-call { animation-name:ls-call-flutter; }
+.ls-animalbody.ls-motion-swim.is-call { animation-name:ls-call-dive; }
+.ls-animalbody.ls-motion-peck.is-call { animation-name:ls-call-peck; }
+.ls-animalresponse.is-call { animation:none; opacity:calc(var(--jaw) * .85); transform:translate(0,-2px) scale(calc(.78 + var(--jaw) * .22)); }
+@keyframes ls-tail-idle { from { transform:rotate(-3deg); } to { transform:rotate(6deg); } }
+@keyframes ls-rig-head-up { 0%,100% { transform:none; } 7% { transform:translateY(1.5px) rotate(4deg); } 21%,38% { transform:translate(-1px,-3.4px) rotate(-9deg); } 57% { transform:translate(0,-1.8px) rotate(-4deg); } 79% { transform:rotate(2deg); } }
+@keyframes ls-rig-ear-flick { 0%,100% { transform:none; } 15%,57% { transform:rotate(-7deg) scaleY(.93); } 28%,74% { transform:rotate(7deg) scaleY(1.06); } }
+@keyframes ls-rig-tail-flick { 0%,100% { transform:none; } 14% { transform:rotate(-16deg); } 35% { transform:rotate(17deg); } 52% { transform:rotate(-10deg); } 70% { transform:rotate(9deg); } 84% { transform:rotate(-3deg); } }
+@keyframes ls-call-sway { 0%,100% { transform:none; } 8% { transform:translateY(4px) scale(1.08,.94); } 26% { transform:translate(-5px,-12px) rotate(-6deg) scale(.98,1.13); } 45% { transform:translate(4px,-6px) rotate(3deg) scale(1.06,1.04); } 68% { transform:translate(-2px,-2px) rotate(-1.6deg) scale(1.02,1.015); } 84% { transform:scale(1.02,.986); } }
+@keyframes ls-call-bound { 0%,100% { transform:none; } 9% { transform:translateY(6px) scale(1.13,.88); } 26% { transform:translate(-6px,-21px) scale(.97,1.15) rotate(-7deg); } 47% { transform:translate(8px,-9px) scale(1.06,1.06) rotate(5deg); } 64% { transform:translateY(4px) scale(1.08,.95); } 82% { transform:translateY(-4px) scale(.99,1.025); } }
+@keyframes ls-call-reach { 0%,100% { transform:none; } 8% { transform:translate(2px,5px) scale(1.07,.91); } 22%,36% { transform:translate(-7px,-17px) scale(1.04,1.14) rotate(-5deg); } 57% { transform:translate(-3px,-8px) scale(1.05,1.07) rotate(1deg); } 76% { transform:translateY(4px) scale(1.02,.97); } }
+@keyframes ls-call-flutter { 0%,100% { transform:none; } 9% { transform:scale(1.07,.92); } 24% { transform:translate(-8px,-18px) rotate(-7deg) scale(1.03,1.09); } 40% { transform:translate(9px,-25px) rotate(6deg) scale(1.10,1.02); } 62% { transform:translate(-3px,-9px) rotate(-3deg) scale(.96,1.05); } 82% { transform:scale(1.04,.98); } }
+@keyframes ls-call-dive { 0%,100% { transform:none; } 13% { transform:translate(-9px,5px) rotate(6deg) scale(1.03,.94); } 29% { transform:translate(10px,-20px) rotate(-12deg) scale(1.1,1.02); } 53% { transform:translate(17px,-13px) rotate(5deg) scale(1.07); } 76% { transform:translate(6px,6px) rotate(7deg) scale(1.01,.96); } }
+@keyframes ls-call-peck { 0%,100% { transform:none; } 9%,27%,44%,61% { transform:translateX(-6px) rotate(-5deg) scale(1.02,.99); } 19%,36%,53%,71% { transform:translateX(12px) rotate(11deg) scale(1.1,.95); } 87% { transform:translate(-1px,2px) rotate(-2deg); } }
+.ls-parentcard { max-height: min(80vh, 600px); overflow-y:auto; }
+.ls-recordingcredits { font-size:12px; line-height:1.35; color:#674e45; }
+.ls-recordingcredits summary { cursor:pointer; padding-block: 9px; }
+.ls-recordingcredits ul { padding-inline-start:18px; }
+.ls-recordingcredits li { margin-bottom:6px; }
+@media (prefers-reduced-motion:reduce) { .ls-art-rig .ls-rig-head,.ls-art-rig .ls-rig-ears,.ls-art-rig .ls-rig-tail { animation:none!important; } }
+/* Review follow-through: larger distinct arrows and anatomy that stays connected in motion. */
+.ls-animalnav { justify-content:space-between; width:min(85%, 330px); }
+.ls-animalarrow { width:64px; height:64px; border-radius:22px; }
+.ls-animalarrow.is-next { width:78px; background:linear-gradient(155deg,#fff0b9,#ffc968); color:#573e36; }
+.ls-animalarrow svg { width:31px; height:31px; }
+.ls-animalbar .ls-iconbtn { box-shadow:inset 0 -4px 0 #e9d7b9, 0 5px 9px #54435035; }
+.ls-species-lion.is-call .ls-rig-chest { transform-box:fill-box; transform-origin:39% 78%; transform:scale(calc(1 + var(--jaw) * .095),calc(1 + var(--jaw) * .09)); }
+.ls-species-lion.is-call .ls-rig-mane { transform-box:fill-box; transform-origin:66% 65%; transform:rotate(calc(var(--jaw) * -5deg)) scale(calc(1 + var(--jaw) * .048)); }
+.ls-species-lion.is-call { animation-name:ls-lion-wholebody; }
+.ls-hab-deepshoal { animation:ls-hab-deepshoal 18s ease-in-out infinite alternate; }
+@keyframes ls-hab-deepshoal { from { transform:translateX(-12px); } to { transform:translateX(15px); } }
+@keyframes ls-lion-wholebody { 0%,100% { transform:none;} 7%{transform:translateY(9px) scale(1.12,.86);} 22%{transform:translate(-9px,-25px) rotate(-7deg) scale(.99,1.18);} 40%{transform:translate(1px,-12px) rotate(3deg) scale(1.10,1.08);} 62%{transform:translateY(-4px) scale(1.06,1.028);} 81%{transform:translateY(2px) scale(1.018,.97);} }
+@media(max-height:600px){.ls-animalarrow{width:56px;height:53px}.ls-animalarrow.is-next{width:69px}}
+@media(prefers-reduced-motion:reduce){.ls-hab-deepshoal{animation:none}.ls-species-lion.is-call .ls-rig-chest,.ls-species-lion.is-call .ls-rig-mane{transform:none}}
